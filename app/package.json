@@ -1,0 +1,42 @@
+{
+  "name": "simplified-code-agent",
+  "version": "1.0.0",
+  "description": "Simplified Code Agent using DeepSeek V4 Pro official API (Electron desktop app)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/parsers.test.js tests/costGuard.test.js tests/tools.test.js tests/conformance.test.js tests/agentLoop.test.js",
+    "test:electron": "electron tests/electronRuntimeSmoke.js",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "35.7.5",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.taha.simplifiedcodeagent",
+    "productName": "Simplified-Code-Agent",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "README.md"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Simplified-Code-Agent-Portable-x64.exe"
+    }
+  }
+}

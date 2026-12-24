@@ -1,0 +1,179 @@
+{
+  "systemName": "Space Fractions",
+  "executiveSummary": "The Space Fractions system is a web-based, interactive learning tool designed to improve fraction-solving skills for sixth-grade students. The system consists of an introductory movie, a main menu, a series of fraction questions, and an ending scene with feedback. The architecture will follow a microservices approach, with separate components for the game logic, question management, and user interface. The system will be deployed on a cloud-based infrastructure, ensuring scalability and availability.",
+  "extractedScenes": [
+    "introductory movie",
+    "a main menu",
+    "a series of fraction questions",
+    "an ending scene with feedback"
+  ],
+  "architecturalStyle": "Microservices",
+  "deploymentTopology": "Cloud-based infrastructure",
+  "risks": [
+    {
+      "Risk": "1. Scalability issues",
+      "Mitigation": "Implement load balancing and autoscaling"
+    },
+    {
+      "Risk": "2. Security vulnerabilities",
+      "Mitigation": "Implement encryption and secure authentication"
+    },
+    {
+      "Risk": "3. Data loss",
+      "Mitigation": "Implement regular backups and data replication"
+    }
+  ],
+  "qaCoverage": [
+    {
+      "ASR/NFR ID": "ASR-1 (data durability)",
+      "Test Type": "Unit testing, Integration testing"
+    },
+    {
+      "ASR/NFR ID": "NFR-1 (performance)",
+      "Test Type": "Load testing, Stress testing"
+    },
+    {
+      "ASR/NFR ID": "ASR-2 (security)",
+      "Test Type": "Penetration testing, Vulnerability scanning"
+    }
+  ],
+  "traceability": [
+    {
+      "requirementId": "FR-1",
+      "shortText": "Play game",
+      "diagrams": "UseCaseDiagram",
+      "components": "GameComponent",
+      "artifactFilename": "openapi.yaml",
+      "rationale": "Allows users to play the game"
+    },
+    {
+      "requirementId": "NFR-1",
+      "shortText": "Performance",
+      "diagrams": "SequenceDiagram1",
+      "components": "GameComponent",
+      "artifactFilename": "internal.proto",
+      "rationale": "Ensures the game responds quickly to user input"
+    },
+    {
+      "requirementId": "ASR-1",
+      "shortText": "Data durability",
+      "diagrams": "DeploymentDiagram",
+      "components": "QuestionComponent",
+      "artifactFilename": "sql/question_ddl.sql",
+      "rationale": "Ensures that question data is persisted and recoverable"
+    }
+  ],
+  "components": [
+    {
+      "name": "GameComponent",
+      "description": "responsible for game logic and user interaction"
+    },
+    {
+      "name": "QuestionComponent",
+      "description": "responsible for question management and data persistence"
+    },
+    {
+      "name": "UserComponent",
+      "description": "responsible for user authentication and authorization"
+    }
+  ],
+  "recommendedStack": [
+    "Node.js 18",
+    "Express.js 4",
+    "PostgreSQL 14",
+    "Redis 6",
+    "RabbitMQ 3",
+    "Elasticsearch 7",
+    "OAuth2",
+    "Prometheus 2",
+    "Jenkins 2",
+    "Docker 20",
+    "Terraform 1"
+  ],
+  "deliverables": [
+    "architecture.md",
+    "openapi.yaml",
+    "internal.proto",
+    "k8s/spacefractions-deployment.yaml",
+    "sql/game_ddl.sql",
+    "traceability_matrix.csv",
+    "sql/question_ddl.sql"
+  ],
+  "embeddedSpecs": [
+    {
+      "lang": "yml",
+      "content": "openapi: 3.0.0\ninfo:\n  title: Space Fractions API\n  description: API for the Space Fractions game\n  version: 1.0.0\npaths:\n  /play:\n    get:\n      summary: Play the game\n      responses:\n        200:\n          description: Game started\n          content:\n            application/json:\n              schema:\n                type: object\n                properties:\n                  gameId:\n                    type: integer\n                    description: Game ID"
+    },
+    {
+      "lang": "proto",
+      "content": "syntax = \"proto3\";\npackage spacefractions;\nservice GameService {\n  rpc Play(PlayRequest) returns (PlayResponse) {}\n}\nmessage PlayRequest {\n  int32 gameId = 1;\n}\nmessage PlayResponse {\n  int32 gameId = 1;\n}"
+    },
+    {
+      "lang": "yml",
+      "content": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: spacefractions\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: spacefractions\n  template:\n    metadata:\n      labels:\n        app: spacefractions\n    spec:\n      containers:\n      - name: spacefractions\n        image: spacefractions:latest\n        ports:\n        - containerPort: 80"
+    },
+    {
+      "lang": "sql",
+      "content": "CREATE TABLE games (\n  id SERIAL PRIMARY KEY,\n  game_state JSONB NOT NULL\n);"
+    },
+    {
+      "lang": "csv",
+      "content": "Requirement ID,Short Text,Diagram(s),Component(s),Artifact filename(s),Rationale\nFR-1,Play game,UseCaseDiagram,GameComponent,openapi.yaml,Allows users to play the game\nNFR-1,Performance,SequenceDiagram1,GameComponent,internal.proto,Ensures the game responds quickly to user input\nASR-1,Data durability,DeploymentDiagram,QuestionComponent,sql/question_ddl.sql,Ensures that question data is persisted and recoverable"
+    }
+  ],
+  "assumptions": [
+    "A1: The game will be played by 1000 users concurrently",
+    "A2: The game will be played for 1 hour per session"
+  ],
+  "openQuestions": [],
+  "reviewChecklist": [
+    "All FR/NFR/ASR present in traceability matrix?",
+    "OpenAPI + internal API contract included and valid?",
+    "Each major component has: responsibilities, stack options (3+), recommended stack + ASR/NFR justification, API contract, and data schema?",
+    "k8s snippet present and syntactically valid?",
+    "SQL DDLs provided for persisted entities?",
+    "Assumptions and open questions clearly listed?"
+  ],
+  "sectionTitles": [
+    "Preamble",
+    "A. Executive Summary",
+    "B. Traceability & Rationale",
+    "C. Architecture Overview",
+    "D. Detailed Technical Design",
+    "GameComponent",
+    "Responsibilities & data ownership",
+    "Technology options",
+    "Recommended default stack",
+    "Interface design",
+    "External APIs",
+    "Internal contracts",
+    "Data model / schema",
+    "Caching & consistency strategy",
+    "E. Operations & Deployment",
+    "Kubernetes-ready plan",
+    "DB HA topology",
+    "F. Security Design",
+    "Auth & AuthZ",
+    "Secrets management & rotation policy",
+    "TLS & service-mesh considerations",
+    "Threat model summary",
+    "G. Observability & SRE",
+    "Key per-component & business metrics",
+    "SLOs, error budgets, RTO/RPO",
+    "Dashboard & runbook sketch",
+    "H. Testing Strategy",
+    "Matrix mapping Unit / Integration / Contract / E2E / Chaos tests to components",
+    "Test data management and environment isolation strategy",
+    "I. Migration, Data Conversion & Rollout Plan",
+    "High-level migration steps",
+    "Data-sync strategies",
+    "Backwards compatibility notes and migration windows for public APIs",
+    "J. Tradeoffs & Alternatives",
+    "For each major decision",
+    "K. Open Questions & Assumptions",
+    "Assumptions",
+    "Unresolved stakeholder questions needing input",
+    "L. Deliverables",
+    "How to review"
+  ]
+}

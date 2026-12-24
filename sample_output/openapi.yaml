@@ -1,0 +1,283 @@
+openapi: 3.0.0
+info:
+  title: Space Fractions API
+  description: REST API for the Space Fractions educational game.
+  version: 1.0.0
+servers:
+  - url: https://api.spacefractions.example/v1
+paths:
+  /play:
+    post:
+      summary: Start a new game
+      operationId: startGame
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GameRequest'
+      responses:
+        '200':
+          description: Game created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /play/{gameId}/answer:
+    post:
+      summary: Submit an answer for a question
+      operationId: submitAnswer
+      parameters:
+        - name: gameId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnswerRequest'
+      responses:
+        '200':
+          description: Answer result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnswerResult'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /scores:
+    get:
+      summary: View best scores
+      operationId: viewScores
+      responses:
+        '200':
+          description: List of scores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Score'
+  /scores:
+    post:
+      summary: Save a new score
+      operationId: saveScore
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Score'
+      responses:
+        '201':
+          description: Score saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Score'
+  /questions:
+    get:
+      summary: List questions
+      operationId: listQuestions
+      responses:
+        '200':
+          description: Questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Question'
+    post:
+      summary: Create a question (admin)
+      operationId: createQuestion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Question'
+      responses:
+        '201':
+          description: Question created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /questions/{questionId}:
+    put:
+      summary: Update a question (admin)
+      operationId: updateQuestion
+      parameters:
+        - name: questionId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Question'
+      responses:
+        '200':
+          description: Question updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete a question (admin)
+      operationId: deleteQuestion
+      parameters:
+        - name: questionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Question deleted
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /help:
+    get:
+      summary: View help content
+      operationId: viewHelp
+      responses:
+        '200':
+          description: Help content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HelpContent'
+components:
+  schemas:
+    Game:
+      type: object
+      required: [id, score, state]
+      properties:
+        id:
+          type: string
+        score:
+          type: integer
+        state:
+          type: string
+          enum: [Playing, Paused, GameOver]
+    GameRequest:
+      type: object
+      required: [userId]
+      properties:
+        userId:
+          type: string
+    AnswerRequest:
+      type: object
+      required: [questionId, answer]
+      properties:
+        questionId:
+          type: string
+        answer:
+          type: string
+    AnswerResult:
+      type: object
+      required: [correct, score]
+      properties:
+        correct:
+          type: boolean
+        score:
+          type: integer
+    Question:
+      type: object
+      required: [id, prompt, options, answer, difficulty, hint, value]
+      properties:
+        id:
+          type: string
+        prompt:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+          minItems: 4
+          maxItems: 4
+        answer:
+          type: string
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        hint:
+          type: string
+        value:
+          type: number
+    Score:
+      type: object
+      required: [score, total, correct, difficulty, date]
+      properties:
+        score:
+          type: integer
+        total:
+          type: integer
+        correct:
+          type: integer
+        difficulty:
+          type: string
+        date:
+          type: string
+          format: date-time
+    User:
+      type: object
+      required: [id, username]
+      properties:
+        id:
+          type: string
+        username:
+          type: string
+    Admin:
+      type: object
+      required: [id, username]
+      properties:
+        id:
+          type: string
+        username:
+          type: string
+    HelpContent:
+      type: object
+      required: [title, steps]
+      properties:
+        title:
+          type: string
+        steps:
+          type: array
+          items:
+            type: string
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

@@ -1,0 +1,29 @@
+# Dependencies & build artifacts (upload .exe to GitHub Releases instead)
+node_modules/
+app/node_modules/
+app/dist/
+backup_v1/
+
+# Local test outputs & scratch folders (sample_output/ IS tracked)
+test_output/
+for_output/
+**/.app-userdata/
+
+# Raw archive (keep untouched locally)
+input/original/
+
+# Secrets & environment files
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
+# Local-only personal draft & review pack (do not publish to public GitHub)
+EMAIL_DRAFT_PROF_LIANG.md
+REVIEW_PACK.md
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.log
