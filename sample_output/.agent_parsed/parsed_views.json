@@ -1,0 +1,608 @@
+{
+  "diagramCount": 13,
+  "diagrams": [
+    {
+      "name": "UseCaseDiagram",
+      "type": "usecase"
+    },
+    {
+      "name": "ClassDiagram",
+      "type": "class"
+    },
+    {
+      "name": "ObjectDiagram",
+      "type": "object"
+    },
+    {
+      "name": "StateDiagram",
+      "type": "state"
+    },
+    {
+      "name": "ActivityDiagram",
+      "type": "activity"
+    },
+    {
+      "name": "SequenceDiagram1",
+      "type": "sequence"
+    },
+    {
+      "name": "SequenceDiagram2",
+      "type": "sequence"
+    },
+    {
+      "name": "CollaborationDiagram1",
+      "type": "collaboration"
+    },
+    {
+      "name": "CollaborationDiagram2",
+      "type": "collaboration"
+    },
+    {
+      "name": "PackageDiagram",
+      "type": "package"
+    },
+    {
+      "name": "ComponentDiagram",
+      "type": "component"
+    },
+    {
+      "name": "DeploymentDiagram",
+      "type": "deployment"
+    },
+    {
+      "name": "ContainerDiagram",
+      "type": "container"
+    }
+  ],
+  "useCases": {
+    "actors": [
+      {
+        "id": "EndUser",
+        "label": "End User"
+      },
+      {
+        "id": "Admin",
+        "label": "Admin"
+      }
+    ],
+    "items": [
+      {
+        "id": "PlayGame",
+        "label": "Play Game"
+      },
+      {
+        "id": "ViewScore",
+        "label": "View Score"
+      },
+      {
+        "id": "UpdateQuestions",
+        "label": "Update Questions"
+      },
+      {
+        "id": "ViewHelp",
+        "label": "View Help"
+      }
+    ],
+    "links": [
+      {
+        "actorId": "EndUser",
+        "actorLabel": "End User",
+        "useCaseId": "PlayGame",
+        "useCaseLabel": "Play Game"
+      },
+      {
+        "actorId": "EndUser",
+        "actorLabel": "End User",
+        "useCaseId": "ViewScore",
+        "useCaseLabel": "View Score"
+      },
+      {
+        "actorId": "EndUser",
+        "actorLabel": "End User",
+        "useCaseId": "ViewHelp",
+        "useCaseLabel": "View Help"
+      },
+      {
+        "actorId": "Admin",
+        "actorLabel": "Admin",
+        "useCaseId": "UpdateQuestions",
+        "useCaseLabel": "Update Questions"
+      }
+    ]
+  },
+  "classes": [
+    {
+      "name": "Game",
+      "fields": [
+        {
+          "visibility": "-",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "visibility": "-",
+          "name": "score",
+          "type": "int"
+        }
+      ],
+      "methods": [
+        {
+          "visibility": "+",
+          "name": "play",
+          "params": "",
+          "returnType": "void"
+        },
+        {
+          "visibility": "+",
+          "name": "viewScore",
+          "params": "",
+          "returnType": "int"
+        }
+      ]
+    },
+    {
+      "name": "Question",
+      "fields": [
+        {
+          "visibility": "-",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "visibility": "-",
+          "name": "prompt",
+          "type": "string"
+        },
+        {
+          "visibility": "-",
+          "name": "options",
+          "type": "List<string>"
+        }
+      ],
+      "methods": [
+        {
+          "visibility": "+",
+          "name": "getPrompt",
+          "params": "",
+          "returnType": "string"
+        },
+        {
+          "visibility": "+",
+          "name": "getOptions",
+          "params": "",
+          "returnType": "List<string>"
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "fields": [
+        {
+          "visibility": "-",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "visibility": "-",
+          "name": "username",
+          "type": "string"
+        }
+      ],
+      "methods": [
+        {
+          "visibility": "+",
+          "name": "playGame",
+          "params": "game: Game",
+          "returnType": "void"
+        },
+        {
+          "visibility": "+",
+          "name": "viewScore",
+          "params": "game: Game",
+          "returnType": "int"
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "fields": [
+        {
+          "visibility": "-",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "visibility": "-",
+          "name": "username",
+          "type": "string"
+        }
+      ],
+      "methods": [
+        {
+          "visibility": "+",
+          "name": "updateQuestions",
+          "params": "questions: List<Question>",
+          "returnType": "void"
+        }
+      ]
+    }
+  ],
+  "classRelations": [
+    {
+      "from": "Game",
+      "type": "--*",
+      "to": "Question",
+      "label": ""
+    },
+    {
+      "from": "User",
+      "type": "--*",
+      "to": "Game",
+      "label": ""
+    },
+    {
+      "from": "Admin",
+      "type": "--*",
+      "to": "Question",
+      "label": ""
+    }
+  ],
+  "objects": {
+    "items": [
+      "game1",
+      "question1",
+      "user1",
+      "admin1"
+    ],
+    "links": [
+      {
+        "from": "game1",
+        "type": "-->",
+        "to": "question1"
+      },
+      {
+        "from": "user1",
+        "type": "-->",
+        "to": "game1"
+      },
+      {
+        "from": "admin1",
+        "type": "-->",
+        "to": "question1"
+      }
+    ]
+  },
+  "states": {
+    "items": [
+      "Playing",
+      "Paused",
+      "GameOver"
+    ],
+    "transitions": [
+      {
+        "from": "[*]",
+        "to": "Playing",
+        "event": ""
+      },
+      {
+        "from": "Playing",
+        "to": "Paused",
+        "event": "pause()"
+      },
+      {
+        "from": "Paused",
+        "to": "Playing",
+        "event": "resume()"
+      },
+      {
+        "from": "Playing",
+        "to": "GameOver",
+        "event": "gameOver()"
+      }
+    ]
+  },
+  "activities": [
+    {
+      "name": "ActivityDiagram",
+      "steps": [
+        "play game",
+        "game over",
+        "continue playing",
+        "calculate score",
+        "display score"
+      ],
+      "decisions": [
+        {
+          "condition": "game over?",
+          "branch": "yes"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    {
+      "name": "SequenceDiagram1",
+      "participants": [
+        "User",
+        "Game",
+        "Question"
+      ],
+      "messages": [
+        {
+          "from": "User",
+          "arrow": "->>",
+          "to": "Game",
+          "message": "play()"
+        },
+        {
+          "from": "Game",
+          "arrow": "->>",
+          "to": "Question",
+          "message": "getPrompt()"
+        },
+        {
+          "from": "Question",
+          "arrow": "->>",
+          "to": "Game",
+          "message": "return prompt"
+        },
+        {
+          "from": "Game",
+          "arrow": "->>",
+          "to": "User",
+          "message": "display prompt"
+        },
+        {
+          "from": "User",
+          "arrow": "->>",
+          "to": "Game",
+          "message": "submit answer"
+        },
+        {
+          "from": "Game",
+          "arrow": "->>",
+          "to": "Question",
+          "message": "check answer"
+        },
+        {
+          "from": "Question",
+          "arrow": "->>",
+          "to": "Game",
+          "message": "return result"
+        },
+        {
+          "from": "Game",
+          "arrow": "->>",
+          "to": "User",
+          "message": "display result"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "SequenceDiagram2",
+      "participants": [
+        "Admin",
+        "Question"
+      ],
+      "messages": [
+        {
+          "from": "Admin",
+          "arrow": "->>",
+          "to": "Question",
+          "message": "update()"
+        },
+        {
+          "from": "Question",
+          "arrow": "->>",
+          "to": "Admin",
+          "message": "return success"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "collaborations": [
+    {
+      "name": "CollaborationDiagram1",
+      "participants": [
+        "User",
+        "Game",
+        "Question"
+      ],
+      "messages": [
+        {
+          "from": "User",
+          "arrow": "->>",
+          "to": "Game",
+          "message": "play()"
+        },
+        {
+          "from": "Game",
+          "arrow": "->>",
+          "to": "Question",
+          "message": "getPrompt()"
+        },
+        {
+          "from": "Question",
+          "arrow": "->>",
+          "to": "Game",
+          "message": "return prompt"
+        },
+        {
+          "from": "Game",
+          "arrow": "->>",
+          "to": "User",
+          "message": "display prompt"
+        },
+        {
+          "from": "User",
+          "arrow": "->>",
+          "to": "Game",
+          "message": "submit answer"
+        },
+        {
+          "from": "Game",
+          "arrow": "->>",
+          "to": "Question",
+          "message": "check answer"
+        },
+        {
+          "from": "Question",
+          "arrow": "->>",
+          "to": "Game",
+          "message": "return result"
+        },
+        {
+          "from": "Game",
+          "arrow": "->>",
+          "to": "User",
+          "message": "display result"
+        }
+      ],
+      "notes": [
+        {
+          "target": "Game",
+          "text": "Scenario: Play Game"
+        }
+      ]
+    },
+    {
+      "name": "CollaborationDiagram2",
+      "participants": [
+        "Admin",
+        "Question"
+      ],
+      "messages": [
+        {
+          "from": "Admin",
+          "arrow": "->>",
+          "to": "Question",
+          "message": "update()"
+        },
+        {
+          "from": "Question",
+          "arrow": "->>",
+          "to": "Admin",
+          "message": "return success"
+        }
+      ],
+      "notes": [
+        {
+          "target": "Question",
+          "text": "Scenario: Update Questions"
+        }
+      ]
+    }
+  ],
+  "packages": {
+    "items": [
+      {
+        "name": "Game",
+        "classes": [
+          "Game",
+          "Question"
+        ]
+      },
+      {
+        "name": "User",
+        "classes": [
+          "User"
+        ]
+      },
+      {
+        "name": "Admin",
+        "classes": [
+          "Admin"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "from": "Game",
+        "type": "--",
+        "to": "User"
+      },
+      {
+        "from": "Game",
+        "type": "--",
+        "to": "Admin"
+      }
+    ]
+  },
+  "components": {
+    "items": [
+      "GameComponent",
+      "QuestionComponent",
+      "UserComponent",
+      "AdminComponent"
+    ],
+    "links": [
+      {
+        "from": "GameComponent",
+        "type": "--",
+        "to": "QuestionComponent"
+      },
+      {
+        "from": "GameComponent",
+        "type": "--",
+        "to": "UserComponent"
+      },
+      {
+        "from": "GameComponent",
+        "type": "--",
+        "to": "AdminComponent"
+      }
+    ]
+  },
+  "deployments": {
+    "nodes": [
+      "GameServer",
+      "QuestionServer",
+      "UserClient",
+      "AdminClient"
+    ],
+    "links": [
+      {
+        "from": "GameServer",
+        "type": "--",
+        "to": "QuestionServer"
+      },
+      {
+        "from": "GameServer",
+        "type": "--",
+        "to": "UserClient"
+      },
+      {
+        "from": "GameServer",
+        "type": "--",
+        "to": "AdminClient"
+      }
+    ]
+  },
+  "containers": {
+    "items": [
+      "GameContainer",
+      "QuestionContainer",
+      "UserContainer",
+      "AdminContainer"
+    ],
+    "links": [
+      {
+        "from": "GameContainer",
+        "type": "--",
+        "to": "QuestionContainer"
+      },
+      {
+        "from": "GameContainer",
+        "type": "--",
+        "to": "UserContainer"
+      },
+      {
+        "from": "GameContainer",
+        "type": "--",
+        "to": "AdminContainer"
+      }
+    ]
+  }
+}

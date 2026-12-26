@@ -1,0 +1,15 @@
+{
+  "name": "space-fractions",
+  "version": "1.0.0",
+  "description": "Space Fractions - an offline desktop learning game for sixth-grade fraction skills.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/app.test.js"
+  },
+  "author": "Space Fractions",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

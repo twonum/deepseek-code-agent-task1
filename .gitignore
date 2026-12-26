@@ -1,0 +1,31 @@
+# Dependencies & build artifacts (upload .exe to GitHub Releases instead)
+node_modules/
+app/node_modules/
+app/dist/
+
+# Local test outputs, backups & scratch folders (sample_output/ IS tracked)
+test_output/
+for_output/
+backup_v1/
+backup_pre_clean/
+*_papers/
+**/.app-userdata/
+
+# Local-only documents & archives
+input/original/
+input/*.docx
+*_DRAFT*.md
+*_SCRIPT*.md
+REVIEW_PACK.md
+
+# Secrets & environment files
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,36 @@
+Type,ID_or_Name,Requirement_or_Detail,Code_File,Test_File,Architecture_Artifact,Status
+UseCase,PlayGame,Play Game [End User],renderer/app.js,tests/app.test.js,,PASS
+UseCase,ViewScore,View Score [End User],main.js,tests/app.test.js,,PASS
+UseCase,UpdateQuestions,Update Questions [Admin],main.js,tests/app.test.js,,PASS
+UseCase,ViewHelp,View Help [End User],renderer/app.js,tests/app.test.js,,PASS
+Class,Game,"2 fields, 2 methods",src/domain.js,tests/app.test.js,,PASS
+Method,Game.play,Game.play(),src/domain.js,tests/app.test.js,,PASS
+Method,Game.viewScore,Game.viewScore(),src/domain.js,tests/app.test.js,,PASS
+Class,Question,"3 fields, 2 methods",src/domain.js,tests/app.test.js,,PASS
+Method,Question.getPrompt,Question.getPrompt(),src/domain.js,tests/app.test.js,,PASS
+Method,Question.getOptions,Question.getOptions(),src/domain.js,tests/app.test.js,,PASS
+Class,User,"2 fields, 2 methods",src/domain.js,tests/app.test.js,,PASS
+Method,User.playGame,User.playGame(game: Game),src/domain.js,tests/app.test.js,,PASS
+Method,User.viewScore,User.viewScore(game: Game),src/domain.js,tests/app.test.js,,PASS
+Class,Admin,"2 fields, 1 methods",src/domain.js,tests/app.test.js,,PASS
+Method,Admin.updateQuestions,Admin.updateQuestions(questions: List<Question>),src/domain.js,tests/app.test.js,,PASS
+Relation,Game->Question,Game --* Question,src/domain.js,tests/app.test.js,,PASS
+Relation,User->Game,User --* Game,src/domain.js,tests/app.test.js,,PASS
+Relation,Admin->Question,Admin --* Question,renderer/app.js,tests/app.test.js,,PASS
+State,Playing,StateMachine state,src/domain.js,tests/app.test.js,,PASS
+State,Paused,StateMachine state,renderer/index.html,tests/app.test.js,,PASS
+State,GameOver,StateMachine state,src/domain.js,tests/app.test.js,,PASS
+Transition,pause,Playing -> Paused,src/domain.js,tests/app.test.js,,PASS
+Transition,resume,Paused -> Playing,src/domain.js,tests/app.test.js,,PASS
+Transition,gameOver,Playing -> GameOver,src/domain.js,tests/app.test.js,,PASS
+Requirement,FR-1,Play game (GameComponent),renderer/app.js,tests/app.test.js,openapi.yaml,PASS
+Requirement,NFR-1,Performance (GameComponent),,,internal.proto,MISSING
+Requirement,ASR-1,Data durability (QuestionComponent),renderer/app.js,tests/app.test.js,sql/question_ddl.sql,PASS
+Deliverable,architecture.md,Present (2268 bytes),,,architecture.md,PASS
+Deliverable,openapi.yaml,Valid OpenAPI (7 routes + schemas),,,openapi.yaml,PASS
+Deliverable,internal.proto,"Complete proto3 (8 RPCs, 16 messages)",,,internal.proto,PASS
+Deliverable,k8s/spacefractions-deployment.yaml,Complete K8s manifest (Deployment + Service + probes/resources),,,k8s/spacefractions-deployment.yaml,PASS
+Deliverable,sql/game_ddl.sql,Complete SQL DDL (12 cols in largest table),,,sql/game_ddl.sql,PASS
+Deliverable,traceability_matrix.csv,Present (1817 bytes),,,traceability_matrix.csv,PASS
+Deliverable,sql/question_ddl.sql,Complete SQL DDL (11 cols in largest table),,,sql/question_ddl.sql,PASS
+Deliverable,README.md,Complete README (adaptation + tests + security note),,,README.md,PASS

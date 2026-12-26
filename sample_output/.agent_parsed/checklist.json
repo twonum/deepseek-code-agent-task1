@@ -1,0 +1,334 @@
+{
+  "systemName": "Space Fractions",
+  "isEducationalGame": true,
+  "summary": "The Space Fractions system is a web-based, interactive learning tool designed to improve fraction-solving skills for sixth-grade students. The system consists of an introductory movie, a main menu, a series of fraction questions, and an ending scene with feedback. The architecture will follow a microservices approach, with separate components for the game logic, question management, and user interface. The system will be deployed on a cloud-based infrastructure, ensuring scalability and availability.",
+  "uiScenes": [
+    "introductory movie",
+    "a main menu",
+    "a series of fraction questions",
+    "an ending scene with feedback"
+  ],
+  "useCases": [
+    {
+      "id": "PlayGame",
+      "label": "Play Game",
+      "actors": [
+        "End User"
+      ]
+    },
+    {
+      "id": "ViewScore",
+      "label": "View Score",
+      "actors": [
+        "End User"
+      ]
+    },
+    {
+      "id": "UpdateQuestions",
+      "label": "Update Questions",
+      "actors": [
+        "Admin"
+      ]
+    },
+    {
+      "id": "ViewHelp",
+      "label": "View Help",
+      "actors": [
+        "End User"
+      ]
+    }
+  ],
+  "stateMachine": {
+    "states": [
+      "Playing",
+      "Paused",
+      "GameOver"
+    ],
+    "transitions": [
+      {
+        "from": "[*]",
+        "to": "Playing",
+        "event": ""
+      },
+      {
+        "from": "Playing",
+        "to": "Paused",
+        "event": "pause()"
+      },
+      {
+        "from": "Paused",
+        "to": "Playing",
+        "event": "resume()"
+      },
+      {
+        "from": "Playing",
+        "to": "GameOver",
+        "event": "gameOver()"
+      }
+    ]
+  },
+  "domainClasses": [
+    {
+      "name": "Game",
+      "fields": [
+        {
+          "visibility": "-",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "visibility": "-",
+          "name": "score",
+          "type": "int"
+        }
+      ],
+      "methods": [
+        {
+          "visibility": "+",
+          "name": "play",
+          "params": "",
+          "returnType": "void"
+        },
+        {
+          "visibility": "+",
+          "name": "viewScore",
+          "params": "",
+          "returnType": "int"
+        }
+      ]
+    },
+    {
+      "name": "Question",
+      "fields": [
+        {
+          "visibility": "-",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "visibility": "-",
+          "name": "prompt",
+          "type": "string"
+        },
+        {
+          "visibility": "-",
+          "name": "options",
+          "type": "List<string>"
+        }
+      ],
+      "methods": [
+        {
+          "visibility": "+",
+          "name": "getPrompt",
+          "params": "",
+          "returnType": "string"
+        },
+        {
+          "visibility": "+",
+          "name": "getOptions",
+          "params": "",
+          "returnType": "List<string>"
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "fields": [
+        {
+          "visibility": "-",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "visibility": "-",
+          "name": "username",
+          "type": "string"
+        }
+      ],
+      "methods": [
+        {
+          "visibility": "+",
+          "name": "playGame",
+          "params": "game: Game",
+          "returnType": "void"
+        },
+        {
+          "visibility": "+",
+          "name": "viewScore",
+          "params": "game: Game",
+          "returnType": "int"
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "fields": [
+        {
+          "visibility": "-",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "visibility": "-",
+          "name": "username",
+          "type": "string"
+        }
+      ],
+      "methods": [
+        {
+          "visibility": "+",
+          "name": "updateQuestions",
+          "params": "questions: List<Question>",
+          "returnType": "void"
+        }
+      ]
+    }
+  ],
+  "classRelations": [
+    {
+      "from": "Game",
+      "type": "--*",
+      "to": "Question",
+      "label": ""
+    },
+    {
+      "from": "User",
+      "type": "--*",
+      "to": "Game",
+      "label": ""
+    },
+    {
+      "from": "Admin",
+      "type": "--*",
+      "to": "Question",
+      "label": ""
+    }
+  ],
+  "interactionFlows": [
+    {
+      "name": "SequenceDiagram1",
+      "participants": [
+        "User",
+        "Game",
+        "Question"
+      ],
+      "messages": [
+        "User -> Game: play()",
+        "Game -> Question: getPrompt()",
+        "Question -> Game: return prompt",
+        "Game -> User: display prompt",
+        "User -> Game: submit answer",
+        "Game -> Question: check answer",
+        "Question -> Game: return result",
+        "Game -> User: display result"
+      ]
+    },
+    {
+      "name": "SequenceDiagram2",
+      "participants": [
+        "Admin",
+        "Question"
+      ],
+      "messages": [
+        "Admin -> Question: update()",
+        "Question -> Admin: return success"
+      ]
+    }
+  ],
+  "activitySteps": [
+    "play game",
+    "game over",
+    "continue playing",
+    "calculate score",
+    "display score"
+  ],
+  "requirements": [
+    {
+      "requirementId": "FR-1",
+      "shortText": "Play game",
+      "diagrams": "UseCaseDiagram",
+      "components": "GameComponent",
+      "artifactFilename": "openapi.yaml",
+      "rationale": "Allows users to play the game"
+    },
+    {
+      "requirementId": "NFR-1",
+      "shortText": "Performance",
+      "diagrams": "SequenceDiagram1",
+      "components": "GameComponent",
+      "artifactFilename": "internal.proto",
+      "rationale": "Ensures the game responds quickly to user input"
+    },
+    {
+      "requirementId": "ASR-1",
+      "shortText": "Data durability",
+      "diagrams": "DeploymentDiagram",
+      "components": "QuestionComponent",
+      "artifactFilename": "sql/question_ddl.sql",
+      "rationale": "Ensures that question data is persisted and recoverable"
+    }
+  ],
+  "architectureDeliverables": [
+    "architecture.md",
+    "openapi.yaml",
+    "internal.proto",
+    "k8s/spacefractions-deployment.yaml",
+    "sql/game_ddl.sql",
+    "traceability_matrix.csv",
+    "sql/question_ddl.sql"
+  ],
+  "applicationDeliverables": [
+    "package.json",
+    "main.js",
+    "preload.js",
+    "renderer/index.html",
+    "renderer/styles.css",
+    "renderer/app.js",
+    "src/domain.js",
+    "src/store.js",
+    "data/store.json",
+    "tests/app.test.js",
+    "Dockerfile",
+    "README.md"
+  ],
+  "requiredTests": [
+    "Domain model tests covering every class, method, and relation: Game, Question, User, Admin.",
+    "State machine tests verifying states [Playing, Paused, GameOver] and transitions (Playing -> Paused via pause(); Paused -> Playing via resume(); Playing -> GameOver via gameOver()).",
+    "Question & answer validation tests: verify EVERY seeded question has a non-empty prompt, valid options, difficulty level, hint, and mathematically/logically verified correct answer (wrong answers rejected).",
+    "Score calculation and retrieval tests: verify score increments on correct answers, stays unchanged on wrong answers, and resets cleanly on a new session.",
+    "Local JSON persistence tests: verify data loads cleanly from disk, add/edit/delete updates persist, and reloading reads the updated data.",
+    "Deliverable existence tests: verify all architecture deliverables exist and are non-empty (architecture.md, openapi.yaml, internal.proto, k8s/spacefractions-deployment.yaml, sql/game_ddl.sql, traceability_matrix.csv, sql/question_ddl.sql)."
+  ],
+  "educationalGameStandards": {
+    "minQuestions": 20,
+    "minDifficultyLevels": 3,
+    "difficultyLabels": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "requireHints": true,
+    "requireOfflineSvgVisuals": true,
+    "requireProgrammaticAnswerTests": true,
+    "requireDedicatedScreens": [
+      "intro",
+      "menu",
+      "play",
+      "paused",
+      "gameover",
+      "scores",
+      "help",
+      "admin"
+    ],
+    "requireAdminCrudForm": true,
+    "requireHighContrastChildFriendlyUi": true,
+    "requireOfflineZeroExternalAssets": true
+  },
+  "artifactConsistencyStandards": {
+    "openapi": "If an OpenAPI yaml is listed: use OpenAPI 3.0+, >= 4 routes matching the parsed use cases/components, reusable components.schemas, and error responses.",
+    "proto": "If a .proto file is listed: use syntax = \"proto3\", services matching the parsed components, >= 3 RPCs, and >= 4 typed message definitions matching the domain classes.",
+    "sql": "If .sql DDL files are listed: write complete PostgreSQL DDL with PRIMARY KEY, >= 3 columns per table, NOT NULL / CHECK / FOREIGN KEY constraints, timestamps, and helpful indexes.",
+    "k8s": "If a k8s/*.yaml manifest is listed: include BOTH kind: Deployment (with containerPort, livenessProbe/readinessProbe, resources) AND kind: Service.",
+    "readme": "Include architecture adaptation table (cloud -> desktop), exact run/test commands, and an honest security note that tests run model-generated JavaScript."
+  }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simplified Code Agent (DeepSeek V4 Pro)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Simplified Code Agent</h1>
+        <p class="subtitle">Architecture (.md + PlantUML) → Desktop App + Deliverables · Official DeepSeek V4 Pro</p>
+      </div>
+      <span id="statusPill" class="pill pill-idle">Idle</span>
+    </header>
+
+    <section class="card form-card">
+      <div class="field">
+        <label for="apiKey">DeepSeek API Key <span class="hint">(memory only — never saved to disk)</span></label>
+        <div class="row">
+          <input id="apiKey" type="password" placeholder="Paste your sk-... key here" autocomplete="off" spellcheck="false" />
+          <button id="toggleKeyBtn" class="btn btn-secondary" type="button">Show</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="archDocPath">Architecture Documentation (.md)</label>
+        <div class="row">
+          <input id="archDocPath" type="text" placeholder="Select Architecture_Documentation.md" />
+          <button id="browseDocBtn" class="btn btn-secondary" type="button">Browse</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="archViewPath">Architecture View (.md — PlantUML)</label>
+        <div class="row">
+          <input id="archViewPath" type="text" placeholder="Select Architecture_View.md" />
+          <button id="browseViewBtn" class="btn btn-secondary" type="button">Browse</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="outputDir">Output Directory <span id="runnableHint" class="hint"></span></label>
+        <div class="row">
+          <input id="outputDir" type="text" placeholder="Choose an empty output folder" />
+          <button id="browseOutBtn" class="btn btn-secondary" type="button">Browse</button>
+        </div>
+      </div>
+
+      <details class="advanced">
+        <summary>Advanced Settings (safe defaults already set)</summary>
+        <div class="adv-grid">
+          <div class="field">
+            <label for="baseUrl">API Base URL</label>
+            <input id="baseUrl" type="text" value="https://api.deepseek.com" />
+          </div>
+          <div class="field">
+            <label for="model">Model Name</label>
+            <input id="model" type="text" value="deepseek-v4-pro" />
+          </div>
+          <div class="field">
+            <label for="thinkingEffort">Thinking Effort</label>
+            <select id="thinkingEffort">
+              <option value="low" selected>low (recommended, cheaper)</option>
+              <option value="high">high</option>
+              <option value="off">off (non-thinking)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budgetLimitUsd">Budget Hard Stop (USD, Peak)</label>
+            <input id="budgetLimitUsd" type="number" step="0.05" min="0.05" max="2.00" value="0.80" />
+          </div>
+          <div class="field">
+            <label for="maxSteps">Max Steps</label>
+            <input id="maxSteps" type="number" min="1" max="50" value="38" />
+          </div>
+          <div class="field">
+            <label for="maxTokens">Max Tokens / Call</label>
+            <input id="maxTokens" type="number" min="1024" max="32768" step="512" value="8192" />
+          </div>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button id="runBtn" class="btn btn-primary" type="button">Run Agent</button>
+        <button id="stopBtn" class="btn btn-danger" type="button" disabled>Stop</button>
+        <button id="launchGameBtn" class="btn btn-success" type="button" disabled>Run Generated Game</button>
+      </div>
+    </section>
+
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Step</div>
+        <div id="stepVal" class="metric-value">0 / 38</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Cache Miss Tokens</div>
+        <div id="missVal" class="metric-value">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Cache Hit Tokens</div>
+        <div id="hitVal" class="metric-value">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Output Tokens</div>
+        <div id="outVal" class="metric-value">0</div>
+      </div>
+      <div class="metric-card cost-card">
+        <div class="metric-label">Cost Guard (Peak Worst-Case)</div>
+        <div class="cost-row">
+          <span id="peakCostVal" class="metric-value">$0.0000 / $0.80</span>
+          <span id="offPeakVal" class="hint">Off-peak est: $0.0000</span>
+        </div>
+        <div class="progress-track">
+          <div id="costBar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card log-card">
+      <div class="log-header">
+        <span>Live Agent Log</span>
+        <button id="clearLogBtn" class="btn btn-small" type="button">Clear Log</button>
+      </div>
+      <div id="logBox" class="log-box"></div>
+    </section>
+
+    <footer class="security-note">
+      <strong>Security Note:</strong> Automated tests and "Run Generated Game" execute JavaScript code written by the AI model inside your chosen output folder only, with a timeout and without your API key in the environment. Always use a dedicated empty output folder.
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
